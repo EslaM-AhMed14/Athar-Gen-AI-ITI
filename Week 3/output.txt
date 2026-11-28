@@ -1,0 +1,41 @@
+========================================                             
+1. Testing Native GenAI Client (Comparison)
+========================================
+
+---> Comparing Model 1: gemini-3.1-flash-lite <---
+
+--- Output ---
+AI learns patterns from vast amounts of data to make predictions or decisions.
+
+--- Usage & Cost ---
+Model:          gemini-3.1-flash-lite
+Input tokens:   28
+Output tokens:  14
+Total tokens:   42
+Estimated cost: $0.000028 (about $0.0280 per 1,000 calls)
+
+---> Comparing Model 2: gemini-3.5-flash-lite <---
+
+--- Output ---
+AI learns patterns from vast amounts of data to make predictions and decisions.
+
+--- Usage & Cost ---
+Model:          gemini-3.5-flash-lite
+Input tokens:   28
+Output tokens:  14
+Total tokens:   42
+Estimated cost: $0.000043 (about $0.0434 per 1,000 calls)
+
+========================================
+2. Testing OpenAI Client (Pointing to Gemini)
+========================================
+
+--- Output ---
+AI uses patterns in massive datasets to make predictions, solve problems, and generate content.
+
+--- Usage & Cost ---
+Model:          gemini-3.1-flash-lite
+Input tokens:   24
+Output tokens:  17
+Total tokens:   41
+Estimated cost: $0.000031 (about $0.0315 per 1,000 calls)
