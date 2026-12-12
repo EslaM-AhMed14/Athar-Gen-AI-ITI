@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV Exam Question Workshop</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">CV</span>
+        <span>Exam Question Workshop</span>
+      </div>
+
+      <div class="controls">
+        <label>
+          <span>Topic</span>
+          <input id="topicInput" type="text" placeholder="e.g. convolution" />
+        </label>
+
+        <label>
+          <span>Difficulty</span>
+          <select id="difficultySelect">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+
+        <button id="generateButton" type="button">Generate</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="errorBanner" class="error-banner" role="alert" hidden></div>
+
+      <section class="source-panel" aria-label="Additional source files">
+        <div
+          id="dropZone"
+          class="drop-zone"
+          tabindex="0"
+          role="button"
+          aria-label="Upload PDF, Markdown, or text source files"
+        >
+          <span class="drop-icon">+</span>
+          <div>
+            <strong>Drop PDF or text files here</strong>
+            <span>PDF, .md, and .txt supported</span>
+          </div>
+          <input id="sourceFileInput" type="file" accept=".pdf,.md,.markdown,.txt,text/plain,text/markdown,application/pdf" multiple hidden />
+        </div>
+        <div id="sourceFiles" class="source-files"></div>
+      </section>
+
+      <section id="statistics" class="statistics" aria-label="Generation statistics" hidden>
+        <div class="stat"><span>Topic</span><strong id="statTopic">-</strong></div>
+        <div class="stat"><span>Difficulty</span><strong id="statDifficulty">-</strong></div>
+        <div class="stat"><span>Source section</span><strong id="statSection">-</strong></div>
+        <div class="stat"><span>Model</span><strong id="statModel">-</strong></div>
+        <div class="stat"><span>Review rounds</span><strong id="statRounds">0</strong></div>
+        <div class="stat"><span>API calls</span><strong id="statCalls">0</strong></div>
+        <div class="stat"><span>Prompt tokens</span><strong id="statPromptTokens">0</strong></div>
+        <div class="stat"><span>Output tokens</span><strong id="statOutputTokens">0</strong></div>
+        <div class="stat"><span>Total tokens</span><strong id="statTotalTokens">0</strong></div>
+        <div class="stat"><span>Elapsed time</span><strong id="statElapsed">0 ms</strong></div>
+      </section>
+
+      <section id="ragInspector" class="rag-inspector" aria-label="RAG pipeline">
+        <div class="rag-heading">
+          <div>
+            <h2>RAG process</h2>
+            <p>Inspect the sources, retrieved chunks, and context sent to each agent.</p>
+          </div>
+          <span class="retrieval-type">Keyword retrieval</span>
+        </div>
+        <ol id="ragSteps" class="rag-steps">
+          <li class="rag-step">
+            <div class="rag-step-title"><span>Load source documents</span><span class="rag-step-status">waiting</span></div>
+            <p>Read the built-in course notes and any uploaded PDF, Markdown, or text sources.</p>
+          </li>
+          <li class="rag-step">
+            <div class="rag-step-title"><span>Split documents into searchable chunks</span><span class="rag-step-status">waiting</span></div>
+            <p>Use headings or paragraphs to create smaller passages for retrieval.</p>
+          </li>
+          <li class="rag-step">
+            <div class="rag-step-title"><span>Retrieve context for topic</span><span class="rag-step-status">waiting</span></div>
+            <p>Rank passages by matching query terms. This version uses keyword matching, not vector embeddings.</p>
+          </li>
+          <li class="rag-step">
+            <div class="rag-step-title"><span>Build grounded context</span><span class="rag-step-status">waiting</span></div>
+            <p>Pass the selected passages and their source names to both agents.</p>
+          </li>
+          <li class="rag-step">
+            <div class="rag-step-title"><span>Writer and Reviewer</span><span class="rag-step-status">waiting</span></div>
+            <p>The Writer creates a question; the Reviewer checks it and can request one revision. Generate to inspect prompts, responses, and statistics for each round.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="agent-headings" aria-label="Agent columns">
+        <h2>Writer</h2>
+        <h2>Reviewer</h2>
+      </section>
+
+      <section id="rounds" class="rounds" aria-live="polite"></section>
+
+      <section id="finalResult" class="final-result" hidden></section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

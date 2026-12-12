@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course Policy RAG Assistant</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 4.5 6.4v5.2c0 4.7 3.2 7.8 7.5 9.4 4.3-1.6 7.5-4.7 7.5-9.4V6.4L12 3Zm0 4.1 4.5 2v2.5c0 2.7-1.7 4.9-4.5 6.3-2.8-1.4-4.5-3.6-4.5-6.3V9.1l4.5-2Z"/></svg>
+          </div>
+          <div>
+            <div class="brand-name">RAG Assistant</div>
+            <div class="brand-subtitle">Computer Vision Course</div>
+          </div>
+        </div>
+        <div class="status-pill"><span></span><b id="statusText">Loading documents</b></div>
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar">
+          <section class="panel upload-panel">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">Knowledge base</span>
+                <h2>Documents</h2>
+              </div>
+              <span class="count-badge" id="fileCount">0</span>
+            </div>
+
+            <label class="drop-zone" id="dropZone" for="fileInput">
+              <input id="fileInput" type="file" accept=".md,.txt,text/markdown,text/plain" multiple />
+              <div class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+              </div>
+              <strong>Drop files here</strong>
+              <span>or <u>browse</u> .md / .txt</span>
+            </label>
+            <div class="file-list" id="fileList"></div>
+          </section>
+
+          <section class="panel pipeline-panel">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">Transparency</span>
+                <h2>RAG Pipeline</h2>
+              </div>
+            </div>
+            <nav class="pipeline" id="pipeline" aria-label="RAG stages">
+              <button class="pipeline-step active" data-stage="ingest"><span class="step-number">01</span><span class="step-name">Ingest</span><span class="step-dot"></span></button>
+              <button class="pipeline-step" data-stage="chunk"><span class="step-number">02</span><span class="step-name">Chunk</span><span class="step-dot"></span></button>
+              <button class="pipeline-step" data-stage="embed"><span class="step-number">03</span><span class="step-name">Embed</span><span class="step-dot"></span></button>
+              <button class="pipeline-step" data-stage="retrieve"><span class="step-number">04</span><span class="step-name">Retrieve</span><span class="step-dot"></span></button>
+              <button class="pipeline-step" data-stage="generate"><span class="step-number">05</span><span class="step-name">Generate</span><span class="step-dot"></span></button>
+              <button class="pipeline-step" data-stage="answer"><span class="step-number">06</span><span class="step-name">Answer</span><span class="step-dot"></span></button>
+            </nav>
+          </section>
+        </aside>
+
+        <section class="chat-column">
+          <div class="chat-header">
+            <div>
+              <span class="eyebrow">Course knowledge</span>
+              <h1>Ask about course policies</h1>
+            </div>
+            <button class="clear-button" id="clearChat" type="button" title="Clear chat">
+              <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14"/></svg>
+              Clear
+            </button>
+          </div>
+
+          <div class="messages" id="messages">
+            <div class="welcome-message">
+              <div class="assistant-avatar">
+                <svg viewBox="0 0 24 24"><path d="M12 3 4.5 6.4v5.2c0 4.7 3.2 7.8 7.5 9.4 4.3-1.6 7.5-4.7 7.5-9.4V6.4L12 3Z"/></svg>
+              </div>
+              <div class="welcome-copy">
+                <h3>How can I help?</h3>
+                <p>Ask me anything about attendance, grading, deadlines, labs, or office hours.</p>
+                <div class="suggestions">
+                  <button data-question="What is the attendance requirement?">Attendance requirement</button>
+                  <button data-question="How are course grades calculated?">Grade breakdown</button>
+                  <button data-question="What happens if I submit work late?">Late submissions</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="composer" id="chatForm">
+            <textarea id="questionInput" rows="1" placeholder="Ask a question about the course..." aria-label="Question"></textarea>
+            <button id="sendButton" type="submit" aria-label="Send question">
+              <svg viewBox="0 0 24 24"><path d="m5 12 14-7-4 14-3-6-7-1Z"/></svg>
+            </button>
+          </form>
+        </section>
+
+        <aside class="inspector">
+          <div class="inspector-header">
+            <div>
+              <span class="eyebrow">Live inspection</span>
+              <h2 id="stageTitle">Ingest</h2>
+            </div>
+            <span class="live-badge"><i></i> Live</span>
+          </div>
+          <div class="stage-content" id="stageContent"></div>
+        </aside>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

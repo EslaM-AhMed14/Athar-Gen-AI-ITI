@@ -1,0 +1,10 @@
+Test Source: Image Processing
+
+Linear filtering moves a kernel across an image and calculates a weighted sum at each location.
+Padding adds border values to preserve spatial dimensions. Stride controls the number of pixels
+the kernel moves in each step.
+
+Gaussian blurring is used to reduce noise. It gives greater weight to pixels near the center.
+Thresholding separates grayscale pixels into two groups by comparing each pixel with a cutoff value.
+
+Histogram equalization redistributes image intensity values to improve contrast.
