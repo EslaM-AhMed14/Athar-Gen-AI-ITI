@@ -1,0 +1,5 @@
+My name is Eslam Ahmed. I'm a software engineer, computer science teaching assistant, and aspiring researcher. I'm originally from Egypt, where I graduated from the Faculty of Computers and Artificial Intelligence at Beni-Suef University with a degree in Computer Science. I also completed a nine-month professional training program at the Information Technology Institute (ITI), specializing in Enterprise and Web Applications Development using Java.
+
+I have a passion for software development, artificial intelligence, and machine learning. I enjoy building applications using technologies like Java, Spring Boot, Python, and Angular. I've also had the opportunity to participate in an Erasmus+ exchange program at the University of Vigo in Spain, which gave me valuable academic and cultural experiences.
+
+Currently, I'm interested in combining software engineering with AI research, particularly in areas like computer vision, machine learning, and federated learning. I enjoy learning new technologies, solving challenging problems, and sharing knowledge with my students.
