@@ -1,10 +1,3 @@
----
-title: deep_research
-app_file: app.py
-sdk: gradio
-sdk_version: 6.34.0
----
-
 # Multi-Agent Deep-Research Application
 
 You enter a research question. The app plans a few searches and runs them in parallel. It then combines the results, writes a report with source links and emails it, or simulates the email. The whole run appears in one OpenAI trace.
